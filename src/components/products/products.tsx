@@ -60,7 +60,6 @@ export default function Products() {
                 </ProductContainer>
 
                 <SecondaryProducts />
-
             </MainProductContainer>
         </>
     );

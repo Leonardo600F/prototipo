@@ -1,7 +1,10 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect, useContext } from "react";
+import { MenuContext } from "../../context/MenuContext";
 
 import {
     Container,
+    MenuButtonContainer,
+    MenuButtonIcon,
     LogoContainer,
     SearchContainer,
     SearchInputContainer,
@@ -19,6 +22,7 @@ import {
     SearchInput,
     SearchIconButton,
     SearchIcon,
+    ResponsiveSearchIcon,
     GamesDropDownMenu,
     GiftCardsDropDownMenu,
     GamesDropDownMenuContent,
@@ -26,8 +30,10 @@ import {
     Logo
 } from './header-style';
 
+import MenuIcon from "../../assets/icon-menu-white.png";
 import LensIcon from '../../assets/icon-search.png';
 import LensIconRed from '../../assets/icon-search-red.png';
+import LensIconWhite from '../../assets/icon-search-white.png';
 import CloseIcon from "../../assets/icon-close.png";
 import GamesIcon from '../../assets/icon-controller.png';
 import GiftCardsIcon from '../../assets/icon-gift-card.png';
@@ -42,16 +48,20 @@ import EpicGamesLogo from '../../assets/logo-epic-games-black.png';
 
 export default function Header() {
 
+    const { openMenu, setOpenMenu } = useContext(MenuContext);
     const [openSearchBar, setOpenSearchBar] = useState(false);
     const [inputValue, setInputValue] = useState('');
     const [clearButton, setClearButton] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
+    const searchContainerRef = useRef<HTMLDivElement>(null);
 
     const search = () => {
         setOpenSearchBar(true);
-        if (inputRef.current) {
-            inputRef.current.focus()
-        }
+        setTimeout(() => {
+            if (inputRef.current) {
+                inputRef.current.focus()
+            }
+        }, 100);
     }
 
     function handleInput(inputValue: string) {
@@ -71,29 +81,59 @@ export default function Header() {
         }
     }
 
+    useEffect(() => {
+
+        const handleClickOutside = (event: MouseEvent) => {
+            setOpenSearchBar(false);
+            setInputValue('');
+            setClearButton(false);
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+
+    }, []);
+
     return (
         <Container>
+
+            <MenuButtonContainer onClick={() => setOpenMenu(!openMenu)}>
+                <MenuButtonIcon title="Menu" src={MenuIcon} />
+            </MenuButtonContainer>
 
             <LogoContainer>
                 <Logo title="Página inicial">Huntter</Logo>
             </LogoContainer>
 
-            <SearchContainer>
-                <SearchInputContainer openSearchBar={openSearchBar} onFocus={() => setOpenSearchBar(true)} onBlur={() => setOpenSearchBar(false)}>
+            <SearchContainer openSearchBar={openSearchBar}>
+                <SearchInputContainer
+                    ref={searchContainerRef}
+                    openSearchBar={openSearchBar}
+                    onClick={search}
+                >
                     <SearchInput
+                        openSearchBar={openSearchBar}
                         ref={inputRef}
                         value={inputValue}
                         placeholder='Procurando por algo específico?'
+                        onFocus={() => setOpenSearchBar(true)}
                         onChange={(e) => {
                             handleInput(e.target.value)
                         }}
 
                         onKeyDown={(e) => {
                             if (e.key === 'Enter') {
-                                setOpenSearchBar(false)
+                                setOpenSearchBar(false);
+                                if (inputRef.current) {
+                                    inputRef.current.blur();
+                                }
                             }
-                        }} />
+                        }}
 
+                    />
 
                     <ClearButton
                         clearButton={clearButton}
@@ -103,8 +143,19 @@ export default function Header() {
 
                     </ClearButton>
 
-                    <SearchIconButton title="Pesquisar">
-                        <SearchIcon alt='' src={openSearchBar ? LensIconRed : LensIcon} />
+                    <SearchIconButton
+                        openSearchBar={openSearchBar}
+                        title="Pesquisar"
+                        onClick={search}
+                    >
+                        <SearchIcon
+                            openSearchBar={openSearchBar}
+                            alt='' src={openSearchBar ? LensIconRed : LensIcon} />
+
+                        <ResponsiveSearchIcon
+                            openSearchBar={openSearchBar}
+                            alt='' src={openSearchBar ? LensIconRed : LensIconWhite}
+                        />
                     </SearchIconButton>
 
                 </SearchInputContainer>

@@ -4,6 +4,7 @@ import Products from '../../components/products/products';
 import FromSoftwareGames from '../fromSoftwareHome/fromSoftwareHome';
 import BestSellersGames from '../bestSellersGamesHome/bestSellersGamesHome';
 import BundleHome from '../bundleHome/bundleHome';
+import Menu from '../../components/menu/menu';
 
 import {
     HomeContainer,
@@ -12,8 +13,7 @@ import {
     VerifiedIconContainer,
     ShieldIconContainer,
     ControllerIconContainer,
-    InfoIcons,
-    InfoSpan
+    MobileColumn
 } from './home-style';
 
 import VerifyIcon from '../../assets/icon-verify.png';
@@ -26,23 +26,27 @@ export default function Home() {
         <HomeContainer>
 
             <Header />
+            <Menu />
 
             <MainContainer>
                 <Products />
 
                 <InfoContainer>
-                    <VerifiedIconContainer alt="" src={VerifyIcon} />
-                    <span>Loja</span>
-                    <span>100% Oficial</span>
+                    <MobileColumn>
 
-                    <ShieldIconContainer alt="" src={ShieldIcon} />
-                    <span>Experiência</span>
-                    <span>Segura e Simples</span>
+                        <VerifiedIconContainer alt="" src={VerifyIcon} />
+                        <span>Loja</span>
+                        <span>100% Oficial</span>
 
-                    <ControllerIconContainer alt="" src={ControllerIcon} />
-                    <span>Se divirta</span>
-                    <span>Com os jogos</span>
+                        <ShieldIconContainer alt="" src={ShieldIcon} />
+                        <span>Experiência</span>
+                        <span>Segura e Simples</span>
 
+                        <ControllerIconContainer alt="" src={ControllerIcon} />
+                        <span>Se divirta</span>
+                        <span>Com os jogos</span>
+
+                    </MobileColumn>
                 </InfoContainer>
 
                 <FromSoftwareGames />
@@ -58,3 +62,43 @@ export default function Home() {
         </HomeContainer >
     )
 }
+
+/* <HomeContainer>
+
+          <HomeContainer>
+
+            <Header />
+            <Menu />
+
+            <MainContainer>
+                <Products />
+
+                <InfoContainer>
+                    <MobileColumn>
+
+                        <VerifiedIconContainer alt="" src={VerifyIcon} />
+                        <span>Loja</span>
+                        <span>100% Oficial</span>
+
+                        <ShieldIconContainer alt="" src={ShieldIcon} />
+                        <span>Experiência</span>
+                        <span>Segura e Simples</span>
+
+                        <ControllerIconContainer alt="" src={ControllerIcon} />
+                        <span>Se divirta</span>
+                        <span>Com os jogos</span>
+
+                    </MobileColumn>
+                </InfoContainer>
+
+                <FromSoftwareGames />
+
+                <BundleHome />
+
+                <BestSellersGames />
+
+            </MainContainer>
+
+            <Footer />
+
+        </HomeContainer >*/

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const Container = styled.div`
-height: 540px;
+height: fit-content;
 width: 1510px;
 margin-top: 140px;
 margin-left: 495px;
@@ -17,7 +17,16 @@ margin-left: 200px;
 @media(max-width: 1779px) {
 margin-left: 152px;
 width: 1255px;
-height: 530px;
+}
+
+@media(max-width: 819px) {
+width: 720px;
+margin: 90px auto 0 auto;
+}
+
+@media(max-width: 480px) {
+width: 445px;
+margin-top: 40px;
 }
 `;
 
@@ -28,9 +37,21 @@ width: fit-content;
 margin-left: 25px;
 font-size: 35px;
 color: #fff;
+cursor: default;
 
 @media(max-width: 1779px) {
 font-size: 25px;
+}
+
+@media(max-width: 819px) {
+margin-left: 10px;
+font-size: 23px;
+}
+
+@media(max-width: 480px) {
+width: 60%;
+margin-left: 0px;
+font-size: 19px;
 }
 `;
 
@@ -41,9 +62,22 @@ width: fit-content;
 margin-left: 25px;
 font-size: 20px;
 color: #fff;
+cursor: default;
 
 @media(max-width: 1779px) {
 font-size: 15px;
+}
+
+@media(max-width: 819px) {
+margin-left: 10px;
+font-size: 13px;
+}
+
+@media(max-width: 480px) {
+width: 59%;
+margin-left: 0px;
+margin-top: -8px;
+font-size: 12px;
 }
 `;
 
@@ -61,6 +95,16 @@ background-color: none;
 margin: -75px 0 79px 90%;
 }
 
+@media(max-width: 819px) {
+height: 25px;
+width: 70px;
+margin: -70px 0 79px 87%;
+}
+
+@media(max-width: 480px) {
+margin: -40px 0 35px 82%;
+}
+
 &:hover {
  box-shadow: 0px 0px 20px rgb(26, 211, 211);
 background-color: #fff;
@@ -76,7 +120,12 @@ border-radius: 10px;
 font-weight: bold;
 color: #fff;
 
-&:hover {color: #000;}}
+&:hover {color: #000;}
+
+@media(max-width: 819px) {
+padding-left: 12px;
+padding-top: 4px;
+font-size: 12px;
 }
 
 `;
@@ -85,12 +134,21 @@ export const GamesContainer = styled.div`
 display: grid;
 grid-template-columns: repeat(4, 1fr);
 column-gap: 10px;
-height: 410px;
-width: 1490px;
+height: fit-content;
+width: fit-content;
 margin-left: 20px;
 
 @media(max-width: 1779px) {
 column-gap: 3px;
-width: 1235px;
+}
+
+@media(max-width: 819px) {
+grid-template-columns: repeat(2, 1fr);
+row-gap: 15px;
+margin-left: 0px;
+}
+
+@media(max-width: 480px) {
+row-gap: 12px;
 }
 `;

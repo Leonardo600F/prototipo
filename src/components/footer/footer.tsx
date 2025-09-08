@@ -31,7 +31,7 @@ export default function Footer() {
 
             <FooterContainer>
                 <SocialMediaContainer>
-                    <SocialMediaSpan>Siga-nos</SocialMediaSpan>
+                    <SocialMediaSpan>Siga-nos:</SocialMediaSpan>
 
                     <SocialMediaColumn>
 
@@ -91,3 +91,73 @@ export default function Footer() {
 
     )
 }
+
+
+/* 
+
+    return (
+        <>
+            <FooterLine />
+
+            <FooterContainer>
+                <SocialMediaContainer>
+                    <SocialMediaSpan>Siga-nos</SocialMediaSpan>
+
+                    <SocialMediaColumn>
+
+                        <GeneralMediaContainer>
+                            <SocialMediaIcon alt='' title='Facebook' src={FacebookLogo} />
+                            <SocialMediaTitle>Facebook</SocialMediaTitle>
+                        </GeneralMediaContainer>
+
+                        <GeneralMediaContainer>
+                            <SocialMediaIcon alt='' title='Instagram' src={InstagramLogo} />
+                            <SocialMediaTitle>Instagram</SocialMediaTitle>
+                        </GeneralMediaContainer>
+
+                        <GeneralMediaContainer>
+                            <SocialMediaIcon alt='' title='X' src={XLogo} />
+                            <SocialMediaTitle>X</SocialMediaTitle>
+                        </GeneralMediaContainer>
+
+                    </SocialMediaColumn>
+
+                </SocialMediaContainer>
+
+                <InfoContainer>
+
+                    <InfoSpan>Informações</InfoSpan>
+
+                    <InfoColumn>
+                        <span>Sobre</span>
+                        <span>Segurança</span>
+                        <span>Política de Privacidade</span>
+                    </InfoColumn>
+
+                </InfoContainer>
+
+                <HelpContainer>
+                    <HelpSpan>Ajuda</HelpSpan>
+
+                    <HelpColumn>
+                        <span>Suporte</span>
+                        <span>Procon-SP</span>
+                        <span>Termos de Uso</span>
+                    </HelpColumn>
+
+                </HelpContainer>
+
+                <SecondFooterLine />
+
+                <LogoContainer>
+                    <Logo title="Página inicial">Huntter</Logo>
+                </LogoContainer>
+
+                <CopyrightSpan>© 2025</CopyrightSpan>
+
+            </FooterContainer >
+
+        </>
+
+    )
+} */

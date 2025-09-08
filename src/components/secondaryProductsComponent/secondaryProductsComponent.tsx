@@ -8,6 +8,7 @@ import {
     InformationContainer,
     TitleSpan,
     DiscountContainer,
+    ResponsiveBuyContainer,
     BuyContainer,
     FavoriteButton,
     ShoppingIconContainer,
@@ -46,6 +47,11 @@ export default function SecondaryProductsComponent({ secondaryProducts }: any) {
                     <span>{secondaryProducts.price}</span>
                 </BuyContainer>
 
+                <ResponsiveBuyContainer>
+                    <ShoppingIconContainer alt="Carrinho de compras" src={ShoppingIcon} />
+                    <span>{secondaryProducts.price}</span>
+                </ResponsiveBuyContainer>
+
                 <FavoriteButton
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={() => setIsHovered(false)}>
@@ -54,7 +60,6 @@ export default function SecondaryProductsComponent({ secondaryProducts }: any) {
                         src={isHovered ? HeartIcon : HeartIconTransparent}
                     />
                 </FavoriteButton>
-
             </InformationContainer>
 
         </Container>
@@ -62,21 +67,3 @@ export default function SecondaryProductsComponent({ secondaryProducts }: any) {
 
     )
 }
-
-/* 
-
-
-
-            <InformationContainer>
-
-                <FavoriteButton
-                    onMouseEnter={() => setIsHovered(true)}
-                    onMouseLeave={() => setIsHovered(false)}>
-                    <Icon
-                        alt='Adicionar à lista de desejos'
-                        src={isHovered ? HeartIcon : HeartIconTransparent}
-                    />
-                </FavoriteButton>
-
-            </InformationContainer>
-*/

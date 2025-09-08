@@ -4,8 +4,8 @@ import {
     Container,
     BannerContainer,
     PositionContainer,
-    PlataformContainer,
     GameContainer,
+    PlataformContainer,
     PlataformIcon,
     ImageContainer,
     TitleSpan,
@@ -77,14 +77,26 @@ export default function BestSellersGamesComponent({ bestGames }: any) {
 
                 </InfoContainer>
 
-
-
             </BannerContainer>
         </Container>
     )
 }
 
-/* 
+/*  <Container>
+            <BannerContainer>
+                <PositionContainer><span>{bestGames.position}</span></PositionContainer>
+
+                <GameContainer>
+
+                    <PlataformContainer>
+                        <PlataformIcon alt='' src={bestGames.icon} />
+                        <span>{bestGames.plataform}</span>
+                    </PlataformContainer>
+
+                    <ImageContainer alt="" src={bestGames.banner} />
+
+                </GameContainer>
+
                 <TitleSpan>{bestGames.name}</TitleSpan>
 
                 <OperationalSystemContainer>
@@ -93,28 +105,31 @@ export default function BestSellersGamesComponent({ bestGames }: any) {
 
                 <InfoContainer>
 
-                <DiscountContainer>
-                    <span>{bestGames.discount}</span>
-                </DiscountContainer>
+                    <DiscountContainer>
+                        <span>{bestGames.discount}</span>
+                    </DiscountContainer>
 
-                <PriceContainer>
-                    {bestGames.price}
-                </PriceContainer>
+                    <PriceContainer>
+                        {bestGames.price}
+                    </PriceContainer>
 
-                <BuyContainer>
-                    <ShoppingIconContainer alt='' src={ShoppingIcon} />
-                    <span>Comprar</span>
-                </BuyContainer>
+                    <BuyContainer>
+                        <ShoppingIconContainer alt='' src={ShoppingIcon} />
+                        <span>Comprar</span>
+                    </BuyContainer>
 
-                <FavoriteButton
-                    onMouseEnter={() => setIsHovered(true)}
-                    onMouseLeave={() => setIsHovered(false)}>
-                    <FavoriteIcon
-                        alt='Adicionar à lista de desejos'
-                        src={isHovered ? HeartIcon : HeartIconTransparent}
-                        style={{ marginLeft: '8px', marginTop: '10px' }}
-                    />
-                </FavoriteButton>
+                    <FavoriteButton
+                        onMouseEnter={() => setIsHovered(true)}
+                        onMouseLeave={() => setIsHovered(false)}>
+                        <FavoriteIcon
+                            alt='Adicionar à lista de desejos'
+                            src={isHovered ? HeartIcon : HeartIconTransparent}
+                            style={{ marginLeft: '8px', marginTop: '10px' }}
+                        />
+                    </FavoriteButton>
 
                 </InfoContainer>
-                */
+
+
+            </BannerContainer>
+        </Container> */

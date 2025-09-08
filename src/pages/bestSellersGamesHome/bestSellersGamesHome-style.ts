@@ -1,8 +1,8 @@
 import styled from "styled-components";
 
 export const Container = styled.div`
-width: 1510px;
-height: 1090px;
+width: fit-content;
+height: fit-content;
 margin-top: 140px;
 margin-left: 495px;
 
@@ -15,9 +15,17 @@ margin-left: 200px;
 }
 
 @media(max-width: 1779px) {
-width: 1212px;
-height: 1030px;
 margin-left: 180px;
+}
+
+@media(max-width: 819px) {
+margin-top: 90px;
+margin-left: 45px;
+}
+
+@media(max-width: 480px) {
+margin-top: 50px;
+margin-left: 19px;
 }
 `;
 
@@ -28,9 +36,18 @@ width: fit-content;
 margin-left: 18px;
 font-size: 46px;
 color: #fff;
+cursor: default;
 
 @media(max-width: 1779px) {
 font-size: 36px;
+}
+
+@media(max-width: 819px) {
+font-size: 30px;
+}
+
+@media(max-width: 480px) {
+font-size: 25px;
 }
 `;
 
@@ -45,6 +62,16 @@ border-color: #fff;
 
 @media(max-width: 1779px) {
 margin: -60px 0 40px 89%;
+}
+
+@media(max-width: 819px) {
+margin-left: 84%;
+margin-top: -55px;
+}
+
+@media(max-width: 480px) {
+margin-left: 72%;
+margin-top: -47px;
 }
 
 &:hover {
@@ -79,5 +106,16 @@ margin-left: 20px;
 width: 1212px;
 column-gap: 5px;
 margin-left: 0;
+}
+
+@media(max-width: 819px) {
+width: 720px;
+row-gap: 15px;
+column-gap: 0px;
+}
+
+@media(max-width: 480px) {
+width: 450px;
+grid-template-columns: repeat(1, 1fr);
 }
 `; 

@@ -34,15 +34,60 @@ height: 90px;
 @media(max-width: 819px) {
 height: 70px;
 }
+
+@media(max-width: 480px) {
+height: 55px;
+}
+`;
+
+export const MenuButtonContainer = styled.div`
+display: none; 
+
+@media(max-width: 819px) {
+display: flex;
+align-items: center;
+width: 40px;
+height: 45px;
+margin-left: 15px;
+border-radius: 50%;
+cursor: pointer;
+}
+
+@media(max-width: 480px) {
+position fixed;
+z-index: 2;
+width: 30px;
+height: 40px;
+}
+`;
+
+export const MenuButtonIcon = styled.img`
+display: flex;
+width: 30px;
+height: fit-content;
+margin-left: 7px;
+border-radius: 50%;
+
+@media(max-width: 480px) {
+width: 30px;
+height: 40px;
+margin-left: 5px;
+}
 `;
 
 export const LogoContainer = styled.div`
 display: flex;
 align-items: center;
-margin-left: 15px;
+margin-left: 20px;
 
 @media(max-width: 819px) {
-margin-left: 0px;
+margin-right: 500px;
+}
+
+@media(max-width: 480px) {
+position: fixed;
+margin-left: 70px;
+z-index: 2;
 }
 `;
 
@@ -50,9 +95,8 @@ export const Logo = styled.span`
 font-family: 'Orbitron', sans-serif;
 font-size: 40px;
 font-weight: 700;
-margin-left: 20px;
-cursor: pointer;
 color: #fff;
+cursor: pointer;
 
 @media(max-width: 1920px) {
 font-size: 35px;
@@ -61,18 +105,35 @@ font-size: 35px;
 @media(max-width: 819px) {
 font-size: 27px;
 }
+
+@media(max-width: 480px) {
+font-size: 20px;
+background-color: none;
+}
 `;
 
-export const SearchContainer = styled.div`
+export const SearchContainer = styled.div<SearchProps>`
 display: flex;
 width: 610px;
+background-color: none;
 
 @media(max-width: 1920px) {
 width: 590px;
 }
 
 @media(max-width: 819px) {
-display: none;
+height: 45px;
+width: 460px;
+margin-left: -460px;
+margin-right: 10px;
+}
+
+@media(max-width: 480px) {
+position: fixed;
+height: 45px;
+width: 360px;
+margin-left: 10px;
+z-index: ${({ openSearchBar }) => openSearchBar ? '2' : '1'};
 }
 
 `;
@@ -96,12 +157,19 @@ transition: 0.3s;
     `}
 
 @media(max-width: 819px) {
-width: ${({ openSearchBar }) => openSearchBar ? '100%' : '250px'};
-height: 35px;
+height: ${({ openSearchBar }) => openSearchBar ? '40px' : '30px'};
+width: ${({ openSearchBar }) => openSearchBar ? '100%' : '30px'};
+margin-top: ${({ openSearchBar }) => openSearchBar ? 'none' : '8px'};
+margin-left: ${({ openSearchBar }) => openSearchBar ? 'none' : '93%'};
+border: ${({ openSearchBar }) => openSearchBar ? '3px solid transparent' : '0px'};
+background-color: ${({ openSearchBar }) => openSearchBar ? '#fff' : 'transparent'};
+transition: 0.1s;
+cursor: pointer;
 }
 `;
 
-export const SearchInput = styled.input`
+export const SearchInput = styled.input<SearchProps>`
+display: flex;
 height: 95%;
 width: 100%;
 border: none;
@@ -111,23 +179,31 @@ border-radius: 40px;
 font-size: 16px;
 
 @media(max-width: 819px) {
+display: ${({ openSearchBar }) => openSearchBar ? 'flex' : 'none'};
 font-size: 12px;
 }
 `
-export const SearchIconButton = styled.div`
+export const SearchIconButton = styled.div<SearchProps>`
 display: flex;
 width: 45px;
 height: 35px;
 border-radius: 50%;
-margin-top: 8px;
-margin-right: 10px;
-background-color: #fff;
+margin-top: 5px;
 cursor: pointer;
 
 @media(max-width: 819px) {
-width: 35px;
-height: 25px;
-margin-top: 5px;
+height: 30px;
+width: ${({ openSearchBar }) => openSearchBar ? '40px' : '30px'};
+margin-top: ${({ openSearchBar }) => openSearchBar ? '5px' : '0px'};
+}
+
+@media(max-width: 480px) {
+position: fixed;
+height: ${({ openSearchBar }) => openSearchBar ? '30px' : '25px'};
+width: ${({ openSearchBar }) => openSearchBar ? '30px' : '25px'};
+margin-top: ${({ openSearchBar }) => openSearchBar ? '5px' : '4px'};
+margin-left: ${({ openSearchBar }) => openSearchBar ? '320px' : '0px'};
+z-index: 2;
 }
 `;
 
@@ -147,23 +223,55 @@ cursor: pointer;
 &:hover {
 background-color:rgb(153, 78, 78);
 }
+
+@media(max-width: 819px) {
+width: 30px;
+height: 30px;
+margin-top: 6px;
+}
+
+@media(max-width: 480px) {
+margin-right: 45px;
+}
 `;
 
 export const CloseImg = styled.img`
 width: 25px;
+
+@media(max-width: 819px) {
+width: 20px;
+}
 `;
 
-export const SearchIcon = styled.img`
+export const SearchIcon = styled.img<SearchProps>`
 display: flex;
 width: 20px;
 height: 20px;
 margin-top: 9px;
 margin-left: 7px;
+cursor: pointer;
 
 @media(max-width: 819px) {
-width: 15px;
-height: 15px;
-margin-top: 6px;
+display: none;
+}
+`;
+
+export const ResponsiveSearchIcon = styled.img<SearchProps>`
+display: none;
+
+@media(max-width: 819px) {
+display: flex;
+height: 20px;
+width: 20px;
+margin-top: ${({ openSearchBar }) => openSearchBar ? '6px' : '5px'};
+margin-left: 4px;
+}
+
+@media(max-width: 480px) {
+height: 16px;
+width: 16px;
+margin-top: ${({ openSearchBar }) => openSearchBar ? '8px' : '5 px'};
+margin-left: 4px;
 }
 `;
 
@@ -269,6 +377,10 @@ height: 100%;
 align-items: center;
 width: 115px;
 }
+
+@media(max-width: 480px) {
+width: 94px;
+}
 `;
 
 export const ShoppingContainer = styled.div`
@@ -353,6 +465,17 @@ span {
 font-size: 13px;
 margin-top: 13px;
 }
+
+@media(max-width: 480px) {
+width: 80px;
+height: 30px;
+
+span {
+font-size: 11px;
+margin-top: 8px;
+margin-left: 5px;
+}
+}
 `;
 
 export const LoginIconContainer = styled.img`
@@ -367,6 +490,12 @@ margin-top: 6px;
 
 @media(max-width: 819px) {
 margin-top: 4px;
+}
+
+@media(max-width: 480px) {
+margin-top: 0px;
+height: 30px;
+width: 22px; 
 }
 `;
 

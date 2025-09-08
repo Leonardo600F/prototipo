@@ -6,7 +6,6 @@ height: 100%;
 width: 100%;
 border: 1px solid #ff0000;
 border-radius: 15px;
-cursor: pointer;
 color: #ff0000;
 
   box-shadow:
@@ -23,10 +22,13 @@ width: 100%;
 border-radius: 15px;
 object-fit: cover;
 object-position: 0px -62px;
-cursor: pointer;
 
 @media(max-width: 1779px) {
 object-position: 0px -10px;
+}
+
+@media(max-width: 819px) {
+object-position: 0px 0px;
 }
 `;
 
@@ -49,6 +51,14 @@ rgb(148, 0, 20)100%
 @media(max-width: 1779px) {
 margin-top: 152px;
 }
+
+@media(max-width: 819px) {
+margin-top: 116px;
+}
+
+@media(max-width: 480px) {
+margin-top: 76px;
+}
 `;
 
 export const Title = styled.span`
@@ -65,6 +75,20 @@ font-size: 19px;
 margin-left: 75px;
 margin-top: -10px;
 }
+
+@media(max-width: 819px) {
+width: 336px;
+margin-top: -40px;
+margin-left: 43px;
+font-size: 14px;
+}
+
+@media(max-width: 480px) {
+width: 350px;
+margin-top: -55px;
+margin-left: 28px;
+font-size: 14px;
+}
 `;
 
 export const DetailsContainer = styled.div`
@@ -72,12 +96,21 @@ display: flex;
 align-items: center;
 width: 61%;
 margin-top: 35px;
-border-radius: 20px;
+border-radius: 15px;
 
 @media(max-width: 1779px) {
 height: 85px;
 width: 63%;
 margin-top: 48px;
+}
+
+@media(max-width: 819px) {
+width: 100%;
+margin-left: -53%;
+}
+
+@media(max-width: 480px) {
+margin-left: -87%;
 }
 `;
 
@@ -114,6 +147,32 @@ margin-left: 10px;
 margin-top: -2px;
 }
 }
+
+@media(max-width: 819px) {
+height: 35px;
+width: 190px;
+margin-left: 50px;
+margin-top: 25px;
+
+
+span {
+font-size: 15px;
+margin-top: 0px;
+}
+}
+
+@media(max-width: 480px) {
+height: 30px;
+width: 120px;
+margin-left: 30px;
+margin-top: 20px;
+
+
+span {
+font-size: 13px;
+margin-top: -1px;
+}
+}
 `;
 
 export const PlataformIconContainer = styled.img`
@@ -126,6 +185,18 @@ border-radius: 50%;
 height: 25px;
 width: 19px;
 margin-left: 50px;
+}
+
+@media(max-width: 819px) {
+height: 21px;
+width: 15px;
+margin-left: 62px;
+}
+
+@media(max-width: 480px) {
+height: 18px;
+width: 13px;
+margin-left: 30px;
 }
 `;
 
@@ -158,6 +229,23 @@ width: 70px;
 margin-left: 330px;
 
 span {font-size: 20px}
+}
+
+@media(max-width: 819px) {
+height: 35px;
+width: 55px;
+margin-left: 320px;
+margin-top: 25px;
+
+span {font-size: 16px}
+}
+
+@media(max-width: 480px) {
+height: 30px;
+margin-left: 170px;
+margin-top: 20px;
+
+span {font-size: 14px}
 }
 `;
 
@@ -223,9 +311,9 @@ span {
 }
 }
 
-@media(max-width: 768px) {
-margin-left: 35%;
-margin-top: 55px;
+@media(max-width: 819px) {
+margin-left: 395px;
+margin-top: 25px;
 
 span {
     &:first-child {
@@ -235,6 +323,18 @@ span {
     &:last-child {
         font-size: 16px;
         margin-top: -1px;
+    }
+}
+}
+
+@media(max-width: 480px) {
+margin-left: 245px;
+margin-top: 20px;
+
+span {
+    
+    &:last-child {
+        font-size: 13px;
     }
 }
 }
@@ -258,7 +358,7 @@ background: linear-gradient(to right, #fff176, #ffee58, #fff200);
   span  {
   display: flex;
   align-items: center;
-  padding-left: 12px;
+  margin-left: 12px;
   font-weight: bold;
   font-size: 21px;
   color: #000;
@@ -275,6 +375,30 @@ margin-left: 540px;
 
 span {font-size: 18px}
 }
+
+@media(max-width: 819px) {
+width: 130px;
+height: 35px;
+margin-left: 500px;
+margin-top: 25px;
+
+span {
+font-size: 15px;
+}
+}
+
+@media(max-width: 480px) {
+width: 95px;
+height: 30px;
+margin-left: 330px;
+margin-top: 20px;
+
+span {
+font-size: 13px;
+margin-top: 0px;
+margin-left: 7px;
+}
+}
 `;
 
 export const ShoppingIconContainer = styled.img`
@@ -287,6 +411,20 @@ margin-top: 11px;
 width: 22px;
 height: 22px;
 margin-left: 15px;
+}
+
+@media(max-width: 819px) {
+width: 18px;
+height: 18px;
+margin-left: 15px;
+margin-top: 7px;
+}
+
+@media(max-width: 480px) {
+width: 15px;
+height: 15px;
+margin-left: 10px;
+margin-top: 8px;
 }
 `;
 
@@ -316,6 +454,18 @@ width: 45px;
 height: 45px;
 margin-left: 700px;
 }
+
+@media(max-width: 819px) {
+width: 35px;
+height: 35px;
+margin-left: 644px;
+margin-top: 25px;
+}
+
+@media(max-width: 480px) {
+margin-left: 390px;
+margin-top: -285px;
+}
 `;
 
 export const FavoriteIcon = styled.img`
@@ -326,5 +476,11 @@ height: 22px;
 @media(max-width: 1779px) {
 width: 19px;
 height: 19px;
+}
+
+@media(max-width: 819px) {
+width: 15px;
+height: 15px;
+margin-top: 5px;
 }
 `;

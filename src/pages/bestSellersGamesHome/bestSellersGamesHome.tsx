@@ -60,13 +60,13 @@ const bestGames = [{
 {
     icon: SteamIcon,
     position: '5',
-    banner: 'https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/557dbcb269702d0a9c600801/banners/lsv97mpj5fk77u9ghc1a.jpg',
+    banner: 'https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5fbd76bbc883e62934046c52/banners/obmxriprsvjrhbmbzgag.jpg',
     plataform: 'Steam',
     bundle: 'Pacote',
-    name: 'Middle-earth: Shadow of Mordor - Game of the Year Edition',
+    name: 'Red Dead Redemption 2',
     system: 'Windows',
-    discount: '-95%',
-    price: 'R$ 4,49'
+    discount: '-75%',
+    price: 'R$ 74,97'
 },
 
 {

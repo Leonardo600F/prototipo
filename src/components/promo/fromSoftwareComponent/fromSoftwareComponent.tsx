@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import {
     Container,
+    PriceContainer,
     FavoriteButton,
     FavoriteIcon,
     PromoBannerContainer,
@@ -13,6 +14,7 @@ import {
     OperationalSystemContainer,
     DiscountContainer,
     BuyContainer,
+    ResponsiveBuyContainer,
     ShoppingIconContainer
 
 } from './fromSoftwareComponent-style';
@@ -28,7 +30,6 @@ export default function FromSoftwareGamesComponent({ publisherGames }: any) {
     return (
 
         <Container>
-
             <PromoBannerContainer>
 
                 <PlataformContainer>
@@ -64,8 +65,12 @@ export default function FromSoftwareGamesComponent({ publisherGames }: any) {
                     <span>{publisherGames.price}</span>
                 </BuyContainer>
 
-            </PromoBannerContainer>
+                <ResponsiveBuyContainer>
+                    <ShoppingIconContainer alt='' src={ShoppingIcon} />
+                    <span>{publisherGames.price}</span>
+                </ResponsiveBuyContainer>
 
+            </PromoBannerContainer>
         </Container>
 
     )
